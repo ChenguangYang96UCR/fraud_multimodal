@@ -1,0 +1,5 @@
+numpy==2.3.5
+scikit-learn==1.10.0
+torch==2.8.0
+torch-geometric==2.6.1
+transformers==4.57.6
