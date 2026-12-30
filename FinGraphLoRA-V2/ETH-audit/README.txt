@@ -1,0 +1,1 @@
+Reference graphs copied unchanged from the local MOE-GTL-main.zip at https://github.com/yl3564/MOE-GTL/tree/12aa36225bc167ad0f476d314c048ff39594de4b/data/graph/Eth. Run python ETH-audit/compare_eth.py --data ../data/eth from FinGraphLoRA-V2. Node indices are local. Different indexing can break tensor equality, and address overlap requires original ID mappings.

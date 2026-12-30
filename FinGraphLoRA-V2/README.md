@@ -1,12 +1,18 @@
 # FinGraphLoRA
 
+For the V2 supervised benchmark, start with [V2.md](V2.md) and `bash run_v2.sh`.
+
+For Ethereum **account** classification use [NODE.md](NODE.md) and `bash run_node.sh`.
+
+For monthly Ethereum transaction fraud prediction, use [the ETH guide](ETH.md) and `python -m fin.eth`. The rest of this README describes the separate `fin.train` CSV experiment.
+
 This repository implements an offline experiment for ranking financial transactions by fraud risk. The [design notes](GraphLoRA_Fraud.md) explain the model. This guide describes the executable implementation, tested on Apple Silicon with Python 3.13 and CPU inference.
 
 The setup script verifies the commit and SHA-256 digest of the [official GraphLoRA source](https://github.com/AllminerLab/GraphLoRA/blob/aa9ab3dec32cee143c27fdbf07806d33356690db/model/GNN_model.py). The model uses both low-rank layers and the initialization of `GATConv_lora.lin_src`. It replaces GAT attention and the node classification loop with undirected temporal message aggregation and transaction classification. The backbone learns from early window A labels. Training omits SMMD, the node homophily penalty, and GRACE weights.
 
 ## Run an experiment
 
-The workspace already contains a virtual environment. For a fresh installation, run the commands below. Initial setup downloads dependencies, official code, and English MiniLM weights. If the weights are cached, set `HF_HUB_OFFLINE=1`. Text encoding runs locally.
+The workspace already contains a virtual environment. For a fresh installation, run the commands below. The archive includes the pinned GraphLoRA source in `fin/upstream.py`. Running `python setup_graphlora.py` verifies it offline. If the file is missing, restore it from the archive. Only Python dependencies and English MiniLM weights may require separate downloads. If the weights are cached, set `HF_HUB_OFFLINE=1`. Text encoding runs locally.
 
 ```bash
 python3 -m venv .venv

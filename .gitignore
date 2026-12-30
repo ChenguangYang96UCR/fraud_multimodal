@@ -1,0 +1,5 @@
+FinGraphLoRA-Node/runs
+FinGraphLoRA-V2/runs
+FinGraphLoRA-V2/*.log
+FinGraphLoRA-Node/*.log
+data/
